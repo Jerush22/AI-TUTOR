@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Tutor Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#4f46e5; /* indigo */
+      --secondary:#6366f1;
+      --light:#f9fafb;
+      --dark:#111827;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow:0 6px 16px rgba(0,0,0,0.08);
+      font-family:'Inter',sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--light);color:var(--dark);line-height:1.5}
+    a{text-decoration:none;color:inherit}
+
+    header{background:white;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+    .nav-container{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+    .logo{font-weight:700;font-size:1.2rem;color:var(--primary)}
+    nav ul{list-style:none;display:flex;gap:20px}
+    nav li a{color:var(--muted);font-weight:500;padding:6px 10px;border-radius:8px}
+    nav li a:hover{background:var(--primary);color:white}
+
+    .hero{max-width:1100px;margin:50px auto;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;padding:0 20px}
+    .hero-text h1{font-size:2.2rem;margin-bottom:12px;color:var(--primary)}
+    .hero-text p{color:var(--muted)}
+
+    .login-card{background:white;padding:24px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .login-card h3{margin-bottom:14px;color:var(--primary)}
+    form{display:grid;gap:12px}
+    input{padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:0.95rem}
+    button{padding:10px;border:none;border-radius:8px;background:var(--primary);color:white;font-weight:600;cursor:pointer}
+    button:hover{background:var(--secondary)}
+
+    footer{margin-top:50px;padding:20px;background:white;text-align:center;color:var(--muted)}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">AI Tutor</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Welcome to AI Tutor Dashboard</h1>
+        <p>Track progress, access smart study tools, and personalize your learning journey. Sign in to get started with your AI-powered tutor.</p>
+      </div>
+
+      <div class="login-card">
+        <h3>Login to Dashboard</h3>
+        <form onsubmit="event.preventDefault();alert('Logged in successfully!');">
+          <input type="text" name="username" placeholder="Username" required />
+          <input type="password" name="password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+        <p style="margin-top:10px;font-size:0.9rem;color:var(--muted)">New user? <a href="#signup" style="color:var(--primary);font-weight:600">Sign up</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> AI Tutor Dashboard. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
